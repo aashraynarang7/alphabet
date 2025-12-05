@@ -141,8 +141,15 @@ window.addEventListener("resize", () => {
 }
 
   applyOrientationLayout() {
-    const sw = this.cameras.main.width;
-    const sh = this.cameras.main.height;
+    if(window.innerWidth<window.innerHeight){
+            const sh = this.cameras.main.width;
+    const sw = this.cameras.main.height;
+
+    }
+    else{
+            const sw = this.cameras.main.width;
+            const sh = this.cameras.main.height;
+    }
 
     // Resize + reposition dotted letter
     this.letter.setScale(this.scaleFactor);
