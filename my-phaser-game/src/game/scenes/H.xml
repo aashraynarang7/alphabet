@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="425" height="451" viewBox="0 0 425 451" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- H stroke: two verticals + crossbar -->
+  <path
+    d="M120 70 L120 380
+       M300 70 L300 380
+       M120 225 L300 225"
+    stroke="#000000"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+
+  <!-- Guide circles along tracing center path -->
+  <!-- (same coordinates as H_CENTER_PATH) -->
+  <circle cx="120" cy="70"  r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="120" cy="180" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="120" cy="280" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="120" cy="380" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+
+  <circle cx="120" cy="225" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="180" cy="225" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="240" cy="225" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="300" cy="225" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+
+  <circle cx="300" cy="380" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="300" cy="280" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="300" cy="180" r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+  <circle cx="300" cy="70"  r="18" stroke="#000" fill="none" stroke-width="0.9"/>
+
+</svg>

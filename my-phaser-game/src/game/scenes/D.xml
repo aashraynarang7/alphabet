@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="425" height="451" viewBox="0 0 425 451" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- OUTER D (enhanced curve, smoother & more outward like PNG) -->
+  <path
+    d="
+      M80 30 
+      L80 421
+
+      L195 421
+      C305 421 360 330 360 226
+      C360 122 305 30 195 30
+
+      Z"
+    fill="none"
+    stroke="#000"
+    stroke-width="6"
+  />
+
+  <!-- INNER D (enhanced, smoother inward arc) -->
+  <path
+    d="
+      M135 85
+      L135 366
+
+      L190 366
+      C255 366 300 314 300 226
+      C300 138 255 85 190 85
+
+      Z"
+    fill="none"
+    stroke="#000"
+    stroke-width="6"
+  />
+
+  <!-- Circles (stroke-width reduced to 3) -->
+  <!-- Top row -->
+  <circle cx="99"  cy="59"  r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="161" cy="60"  r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="220" cy="68"  r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="274" cy="93"  r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+
+  <!-- Right side descending -->
+  <circle cx="317" cy="137" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="338" cy="195" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="338" cy="255" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="321" cy="315" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="281" cy="365" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+
+  <!-- Bottom -->
+  <circle cx="222" cy="386" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="158" cy="391" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="99"  cy="393" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+
+  <!-- Left side ascending -->
+  <circle cx="99"  cy="335" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="100" cy="280" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="99"  cy="226" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="99"  cy="168" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+  <circle cx="100" cy="115" r="18" stroke="#000" fill="none" stroke-width="0.8"/>
+
+</svg>
