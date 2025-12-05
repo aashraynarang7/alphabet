@@ -112,60 +112,48 @@ window.addEventListener("resize", () => {
 
 //   }
   checkOrientation() {
-    if (this.tracing) return;
+    if (this.tracing) return; // prevent layout change during tracing
+
     const isPortrait = window.innerHeight > window.innerWidth;
-    const overlay = document.getElementById("rotate-lock");
 
     if (isPortrait) {
-        overlay.style.display = "flex";
-
-        // Pause Phaser scene + hide arrow
-        // Show overlay
-
+        this.enablePortraitMode();
     } else {
-
-        // Hide overlay
-        overlay.style.display = "none";
-
-        // Restore background
-        this.bg.setAlpha(1);
-
-        // Resume Phaser
-        this.scene.resume();
-
-        // Rebuild correct landscape layout
-        this.createLayout();
+        this.enableLandscapeMode();
     }
-        this.applyOrientationLayout();
+}
+enablePortraitMode() {
+    const overlay = document.getElementById("rotate-lock");
+    if (overlay) overlay.style.display = "flex";
 
+    this.scene.pause();
+
+    // Hide letter, paths, and arrow
+    this.letter?.setVisible(false);
+    this.letterFilled?.setVisible(false);
+    this.arrow?.setVisible(false);
+    this.startMarker?.destroy();
+    this.guideGraphics?.clear();
+    this.drawGraphics?.clear();
+
+    // Make background subtle
+    this.bg.setRotation(Math.PI / 2);
+    this.bg.setAlpha(0.2);
+}
+enableLandscapeMode() {
+    const overlay = document.getElementById("rotate-lock");
+    if (overlay) overlay.style.display = "none";
+
+    this.scene.resume();
+
+    this.bg.setRotation(0);
+    this.bg.setAlpha(1);
+
+    // Rebuild clean
+    this.createLayout();
 }
 
-  applyOrientationLayout() {
-            const sw = this.cameras.main.width;
-            const sh = this.cameras.main.height;
-
-    // Resize + reposition dotted letter
-    this.letter.setScale(this.scaleFactor);
-    this.letter.setPosition(sw / 2, sh / 2);
-
-    // Resize + reposition filled letter
-    this.letterFilled.setScale(this.scaleFactor);
-    this.letterFilled.setPosition(sw / 2, sh / 2);
-
-    // Recompute trace path for new scale
-    this.tracePath = this.originalTracePoints.map((p) => ({
-      x: (p.x - this.originalW / 2) * this.scaleFactor + sw / 2,
-      y: (p.y - this.originalH / 2) * this.scaleFactor + sh / 2,
-    }));
-
-    // Clear and redraw dotted guide path
-    this.guideGraphics.clear();
-    this.drawGraphics.clear();
-    this.drawGuidePath();
-
-    // Reset start marker
-    this.setupStartMarker();
-  }
+  
 
   // ---------------------------------------------------------
   // RESPONSIVE LAYOUT
