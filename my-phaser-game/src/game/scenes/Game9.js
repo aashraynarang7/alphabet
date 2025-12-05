@@ -6,6 +6,8 @@ export default class Game9 extends Phaser.Scene {
     this.originalW = 425;
     this.originalH = 451;
 this.reachedEndPoint = false;
+this.currentOrientation = null;     // "portrait" or "landscape"
+this.orientationLock = false;       // prevents double rebuild
 
     // DO NOT MODIFY — original trace points
     this.originalTracePoints = [
@@ -35,6 +37,7 @@ this.reachedEndPoint = false;
     this.requiredPercent = 0.85;
     this.drawPoints = [];
     this.tracing = false;
+        this.landscape =false
   }
 
   preload() {
@@ -51,6 +54,7 @@ this.reachedEndPoint = false;
   }
 
   create() {
+    
     this.createLayout();
     // Play D sound after a slight delay
     this.time.delayedCall(1000, () => {
@@ -77,16 +81,14 @@ window.addEventListener("orientationchange", () => {
 let resizeCooldown = false;
 
 window.addEventListener("resize", () => {
-    if (this.tracing) return;   // ❗ Do NOT update layout while drawing
+    if (this.orientationLock) return;    // ignore resize while rotating
+    if (this.tracing) return;            // avoid break during drawing
 
-    if (resizeCooldown) return;
-    resizeCooldown = true;
-
-    setTimeout(() => {
-        resizeCooldown = false;
-        this.handleResize()
-        this.checkOrientation(); // Rebuild only after orientation is stable
-    }, 350);
+    // tiny debounce to avoid mid-rotation calls
+    clearTimeout(this._resizeTimer);
+    this._resizeTimer = setTimeout(() => {
+        this.checkOrientation();
+    }, 300);
 });
 
     // window.addEventListener("resize", () => {
@@ -111,17 +113,57 @@ window.addEventListener("resize", () => {
 //     }
 
 //   }
-  checkOrientation() {
-    if (this.tracing) return; // prevent layout change during tracing
+checkOrientation() {
+    if (this.orientationLock) return;   // prevent spam during rotation
 
     const isPortrait = window.innerHeight > window.innerWidth;
+    const newMode = isPortrait ? "portrait" : "landscape";
 
-    if (isPortrait) {
-        this.enablePortraitMode();
-    } else {
-        this.enableLandscapeMode();
-    }
+    if (newMode === this.currentOrientation) return; // no duplicate rebuild
+    this.currentOrientation = newMode;
+
+    this.orientationLock = true;
+
+    // Allow rotation to settle before applying layout
+    setTimeout(() => {
+        if (newMode === "portrait") {
+            this.enterPortraitMode();
+        } else {
+            this.enterLandscapeMode();
+        }
+        this.orientationLock = false;
+    }, 350);
 }
+enterPortraitMode() {
+    const overlay = document.getElementById("rotate-lock");
+    overlay.style.display = "flex";
+
+    this.scene.pause();
+
+    this.bg.setRotation(Math.PI / 2);
+    this.bg.setAlpha(0.2);
+
+    this.letter?.setVisible(false);
+    this.letterFilled?.setVisible(false);
+    this.arrow?.setVisible(false);
+
+    this.drawGraphics.clear();
+    this.guideGraphics.clear();
+    this.startMarker?.destroy(); 
+}
+enterLandscapeMode() {
+    const overlay = document.getElementById("rotate-lock");
+    overlay.style.display = "none";
+
+    this.scene.resume();
+
+    this.bg.setRotation(0);
+    this.bg.setAlpha(1);
+
+    // Only now rebuild layout
+    this.createLayout();
+}
+
 enablePortraitMode() {
     const overlay = document.getElementById("rotate-lock");
     if (overlay) overlay.style.display = "flex";
@@ -141,6 +183,7 @@ enablePortraitMode() {
     this.bg.setAlpha(0.2);
 }
 enableLandscapeMode() {
+    this.landscape =true
     const overlay = document.getElementById("rotate-lock");
     if (overlay) overlay.style.display = "none";
 
